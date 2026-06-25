@@ -1,0 +1,27 @@
+:root{
+  --lacquer:#5a0f12;        /* 朱漆 box body */
+  --lacquer-deep:#3c0a0c;
+  --gold:#c9a24b;           /* 描金 */
+  --gold-bright:#e7c977;
+  --jade:#6f8f72;           /* 牌頭翠玉 */
+  --jade-dark:#4f6e54;
+  --ivory:#efe6cf;          /* 象牙牌身 */
+  --ivory-shade:#ddcfa8;
+  --ink:#221208;            /* 墨字 */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"Noto Serif TC","Songti TC","STSong",serif;
+  background:
+    radial-gradient(120% 90% at 50% -10%, #2a0a0b 0%, #160506 60%, #0c0303 100%);
+  color:var(--ivory);
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;
+  padding:32px 16px 56px;
+  -webkit-font-smoothing:antialiased;
+}
+#app{
+  width:100%;
+  display:flex;flex-direction:column;align-items:center;
+}

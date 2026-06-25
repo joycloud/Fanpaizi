@@ -1,0 +1,22 @@
+{
+  "name": "fanpaizi",
+  "version": "1.0.0",
+  "description": "翻牌子 · 後宮承幸 — 甄嬛傳主題隨機選妃小程式 (Vue 3 + Vite)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.4.21"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.4",
+    "vite": "^5.2.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  }
+}

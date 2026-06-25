@@ -1,0 +1,269 @@
+/* ════════════════════════════════
+   標題區塊
+   ════════════════════════════════ */
+.crest {
+  text-align: center; margin-bottom: 6px;
+  letter-spacing: .5em; font-size: 13px; color: var(--gold);
+  opacity: .8; padding-left: .5em;
+}
+h1 {
+  font-size: clamp(30px, 7vw, 46px);
+  letter-spacing: .32em; font-weight: 700;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 0 #000, 0 0 18px rgba(201,162,75,.35);
+  padding-left: .32em;
+}
+.sub {
+  margin-top: 10px; font-size: 14px; color: #caa86b; opacity: .75;
+  letter-spacing: .15em;
+}
+
+/* ════════════════════════════════
+   漆木托盤（.box + .tray）
+   .box：深紅漆盒外框，加描金內陰影
+   .tray：金色托盤，網格排列牌子（兩行）
+   ════════════════════════════════ */
+.box {
+  margin-top: 30px; width: min(1180px, 100%);
+  background: linear-gradient(165deg, #6d161a 0%, #4d0e11 55%, #380a0c 100%);
+  border-radius: 14px;
+  padding: 22px 20px;
+  border: 2px solid #2a070a;
+  box-shadow:
+    inset 0 0 0 6px rgba(201,162,75,.22),
+    inset 0 2px 24px rgba(0,0,0,.5),
+    0 24px 50px rgba(0,0,0,.6);
+  position: relative;
+}
+/* 漆盒內側描金細框裝飾（偽元素實現，不干擾點擊） */
+.box::before {
+  content: ""; position: absolute; inset: 12px; border-radius: 8px;
+  border: 1px solid rgba(201,162,75,.30);
+  pointer-events: none;
+}
+.tray {
+  background: linear-gradient(160deg, #caa24a 0%, #a9842f 45%, #8a6a23 100%);
+  border-radius: 8px;
+  padding: 20px 18px;
+  display: grid;
+  grid-template-rows: 1fr 1fr;   /* 固定兩行，多出的欄自動往右延伸 */
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(66px, 1fr);
+  gap: 14px 10px;
+  box-shadow: inset 0 3px 14px rgba(0,0,0,.45), inset 0 0 0 1px rgba(60,30,0,.4);
+}
+
+/* ════════════════════════════════
+   牌子基礎樣式
+   使用 CSS perspective 製作 3D 翻轉效果
+   ════════════════════════════════ */
+.tablet {
+  position: relative; height: 176px; min-height: 176px; border: none; background: none;
+  cursor: pointer; padding: 0;
+  perspective: 900px;
+  transition: transform .2s ease;
+}
+/* 鍵盤焦點框（無障礙） */
+.tablet:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 4px; border-radius: 6px }
+/* 未選中時 hover 微微上浮 */
+.tablet:hover:not(.chosen):not(.dimmed) { transform: translateY(-6px) }
+
+/* .face：包含正背兩面的翻轉容器 */
+.face {
+  position: absolute; inset: 0; border-radius: 5px 5px 4px 4px;
+  transform-style: preserve-3d;
+  transition: transform .55s cubic-bezier(.6,.05,.2,1);  /* 慢轉：定格牌的翻面動畫 */
+}
+/* 跑馬燈期間（.spinning）對非定格牌使用快速翻轉，視覺上形成流動感 */
+.tray.spinning .tablet:not(.chosen):not(.rejected) .face { transition: transform .25s ease }
+/* 翻面：旋轉 180° 顯示背面 */
+.tablet.flipped .face { transform: rotateY(180deg) }
+
+/* 正背面共用基礎（absolute 疊在同位置，backface-visibility 隱藏背對面） */
+.side {
+  position: absolute; inset: 0; border-radius: 5px 5px 4px 4px;
+  backface-visibility: hidden;
+  display: flex; flex-direction: column; align-items: center;
+  overflow: hidden;
+}
+
+/* ── 正面：象牙底 + 翠玉綠頭牌 ── */
+.front {
+  background: linear-gradient(150deg, var(--ivory) 0%, var(--ivory-shade) 100%);
+  box-shadow: inset 0 0 0 1px rgba(120,90,40,.25), 0 4px 8px rgba(0,0,0,.35);
+}
+/* 牌頭翠玉色塊（清制：所有嬪妃牌頭一律翠玉綠） */
+.jade {
+  height: 22%; width: 100%;
+  background: linear-gradient(160deg, var(--jade) 0%, var(--jade-dark) 100%);
+  box-shadow: inset 0 -3px 6px rgba(0,0,0,.3);
+}
+
+/* ════════════════════════════════
+   依位分（tier）的牌身差異
+   綠頭一律相同，牌身/描金邊隨位分遞增
+   ════════════════════════════════ */
+
+/* tier 5 — 皇后：金底描金雙框，最為華貴 */
+.tablet.t5 .front {
+  background: linear-gradient(150deg, #f7eccb 0%, #e9d49a 100%);
+  box-shadow: inset 0 0 0 2px var(--gold), inset 0 0 0 4px rgba(247,236,203,.9), 0 5px 10px rgba(0,0,0,.4);
+}
+.tablet.t5 .name { color: #5a3c12; font-weight: 700 }
+
+/* tier 4 — 貴妃／妃：象牙底描金細框 */
+.tablet.t4 .front {
+  background: linear-gradient(150deg, #f3e8c8 0%, #e2cf9f 100%);
+  box-shadow: inset 0 0 0 1.5px var(--gold), 0 4px 9px rgba(0,0,0,.38);
+}
+
+/* tier 3 — 嬪：象牙淡金邊 */
+.tablet.t3 .front {
+  background: linear-gradient(150deg, var(--ivory) 0%, #dccba2 100%);
+  box-shadow: inset 0 0 0 1px rgba(201,162,75,.7), 0 4px 8px rgba(0,0,0,.35);
+}
+
+/* tier 2 — 貴人：象牙素面（.front 預設樣式即可，無需覆寫） */
+
+/* tier 1 — 常在／答應：偏灰白，略顯樸素 */
+.tablet.t1 .front {
+  background: linear-gradient(150deg, #e8e0cb 0%, #d3c6a6 100%);
+  box-shadow: inset 0 0 0 1px rgba(120,90,40,.22), 0 3px 7px rgba(0,0,0,.3);
+}
+.tablet.t1 .name { color: #3b2a14 }
+
+/* tier 0 — 蘇培盛（太監）：灰素牌，無翠玉綠頭，以示區隔 */
+.tablet.t0 .front {
+  background: linear-gradient(150deg, #cfd2c4 0%, #aeb2a0 100%);
+  box-shadow: inset 0 0 0 1px rgba(70,70,60,.3), 0 3px 7px rgba(0,0,0,.3);
+}
+.tablet.t0 .jade {
+  background: linear-gradient(160deg, #7a7468 0%, #56514a 100%);  /* 灰色牌頭取代翠玉 */
+}
+.tablet.t0 .name { color: #2b2a24; font-weight: 600 }
+
+/* 封號文字：直排書寫（writing-mode: vertical-rl） */
+.name {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  writing-mode: vertical-rl;
+  font-size: 17px;
+  letter-spacing: .1em; color: var(--ink);
+  padding: 6px 0 10px; font-weight: 600;
+  line-height: 1.18; white-space: nowrap;
+}
+
+/* ── 背面：朱漆描金，中心顯示「幸」字 ── */
+.back {
+  transform: rotateY(180deg);  /* 預設藏在背面，翻面後才可見 */
+  background: linear-gradient(150deg, #7a1a1e, #54100f);
+  box-shadow: inset 0 0 0 1px rgba(201,162,75,.4), 0 4px 8px rgba(0,0,0,.4);
+  align-items: center; justify-content: center;
+}
+.back-mark {
+  color: var(--gold-bright); font-size: 26px;
+  writing-mode: vertical-rl; letter-spacing: .2em;
+  text-shadow: 0 0 10px rgba(201,162,75,.4);
+  opacity: .9;
+}
+
+/* ════════════════════════════════
+   選中狀態
+   ════════════════════════════════ */
+/* 被選中的牌：上移 + 放大 + 金光發光邊框 */
+.tablet.chosen { transform: translateY(-14px) scale(1.04); z-index: 3 }
+.tablet.chosen .front {
+  box-shadow: 0 0 0 2px var(--gold-bright), 0 0 26px rgba(231,201,119,.7), 0 8px 18px rgba(0,0,0,.5);
+}
+/* 其餘未選中的牌：淡化至背景 */
+.tablet.dimmed { opacity: .32; filter: grayscale(.3) }
+
+/* 被退牌的牌：灰塵濾鏡，無金光；偽元素疊加「落灰」文字 */
+.tablet.rejected { transform: translateY(-6px) }
+.tablet.rejected .front {
+  filter: grayscale(.55) brightness(.82);
+  box-shadow: 0 0 0 2px #6b6b63, 0 6px 14px rgba(0,0,0,.5);
+}
+.tablet.rejected .front::after {
+  content: "落灰"; position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  writing-mode: vertical-rl; font-size: 13px; letter-spacing: .3em;
+  color: rgba(40,40,35,.55); background: rgba(120,120,110,.28);
+}
+
+/* ════════════════════════════════
+   控制按鈕列
+   ════════════════════════════════ */
+.controls {
+  margin-top: 30px; display: flex; gap: 14px; flex-wrap: wrap;
+  justify-content: center; align-items: center;
+}
+/* 主按鈕：金色漸層，hover 微微上浮，disabled 半透明 */
+.btn {
+  font-family: inherit; font-size: 16px; letter-spacing: .2em;
+  padding: 13px 30px; border-radius: 40px; cursor: pointer;
+  border: 1px solid var(--gold); color: #1c0606;
+  background: linear-gradient(160deg, var(--gold-bright), var(--gold));
+  box-shadow: 0 4px 14px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.4);
+  transition: transform .15s ease, box-shadow .15s ease, opacity .2s;
+  display: inline-flex; align-items: center; justify-content: center;
+  text-indent: .2em;
+}
+.btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 7px 18px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.45) }
+.btn:active:not(:disabled) { transform: translateY(0) }
+.btn:disabled { opacity: .45; cursor: not-allowed }
+/* 幽靈按鈕（收牌）：透明底、金色描邊 */
+.btn.ghost {
+  background: transparent; color: var(--gold-bright);
+  border: 1px solid rgba(201,162,75,.6); box-shadow: none;
+}
+.btn.ghost:hover { background: rgba(201,162,75,.12); transform: translateY(-2px) }
+
+/* ════════════════════════════════
+   聖旨結果欄（.edict）
+   預設透明隱藏，選定後 .show 淡入
+   退牌時 .reject 切換為灰色調
+   ════════════════════════════════ */
+.edict {
+  margin-top: 26px; min-height: 30px; text-align: center;
+  font-size: clamp(18px, 3vw, 24px); letter-spacing: .12em;
+  color: var(--gold-bright);
+  opacity: 0; transform: translateY(8px);
+  transition: opacity .5s ease, transform .5s ease;
+  text-indent: .12em;
+}
+.edict.show { opacity: 1; transform: translateY(0) }
+.edict > span { display: block; text-align: center }
+.edict .lead  { color: #caa86b; font-size: .7em; letter-spacing: .3em; display: block; margin-bottom: 8px; opacity: .85 }
+.edict .who   { font-weight: 700; text-shadow: 0 0 14px rgba(231,201,119,.5) }
+.edict .real  { color: #caa86b; font-size: .72em; letter-spacing: .1em }
+/* 退牌：整體轉灰，封號去除金光 */
+.edict.reject         { color: #b9b1a0 }
+.edict.reject .who    { color: #cfc6b2; text-shadow: none }
+.edict.reject .lead   { color: #9a9080 }
+
+/* ════════════════════════════════
+   其他輔助元素
+   ════════════════════════════════ */
+.foot   { margin-top: 40px; font-size: 12px; color: #7a5a3a; letter-spacing: .2em; opacity: .7 }
+.legend {
+  margin: 22px auto 0; max-width: 680px; text-align: center;
+  font-size: 12.5px; line-height: 1.8; color: #b89358;
+  letter-spacing: .06em; opacity: .85; align-self: center;
+  text-indent: .06em;
+}
+
+/* ════════════════════════════════
+   響應式：寬度不足時托盤可橫向捲動
+   ════════════════════════════════ */
+@media (max-width: 1100px) {
+  .box  { overflow-x: auto; -webkit-overflow-scrolling: touch }
+  .tray { min-width: 920px }
+}
+
+/* ════════════════════════════════
+   無障礙：尊重使用者的減少動態設定
+   ════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .face, .btn, .tablet, .edict { transition: none }
+}

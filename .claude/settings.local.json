@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(New-Item -ItemType Directory -Force \"c:\\\\Users\\\\b2551\\\\Desktop\\\\MyGitKraken\\\\fanpaizi\\\\src\\\\styles\")",
+      "PowerShell(node -v)",
+      "PowerShell(npm -v)",
+      "PowerShell(npm install -g npm@latest)",
+      "PowerShell(nvm list)",
+      "PowerShell(nvm use 18.17.1)",
+      "PowerShell(corepack enable)",
+      "PowerShell(corepack prepare pnpm@latest --activate)",
+      "PowerShell(Invoke-WebRequest https://get.pnpm.io/install.ps1 -UseBasicParsing | Invoke-Expression)",
+      "PowerShell($env:PNPM_HOME = \"C:\\\\Users\\\\b2551\\\\AppData\\\\Local\\\\pnpm\"; $env:PATH = \"$env:PNPM_HOME\\\\bin;$env:PATH\"; cd \"c:\\\\Users\\\\b2551\\\\Desktop\\\\MyGitKraken\\\\fanpaizi\"; pnpm install)",
+      "PowerShell($env:PNPM_HOME = \"C:\\\\Users\\\\b2551\\\\AppData\\\\Local\\\\pnpm\"; $env:PATH = \"$env:PNPM_HOME\\\\bin;$env:PATH\"; cd \"c:\\\\Users\\\\b2551\\\\Desktop\\\\MyGitKraken\\\\fanpaizi\"; pnpm approve-builds)",
+      "PowerShell($env:PNPM_HOME = \"C:\\\\Users\\\\b2551\\\\AppData\\\\Local\\\\pnpm\"; $env:PATH = \"$env:PNPM_HOME\\\\bin;$env:PATH\"; cd \"c:\\\\Users\\\\b2551\\\\Desktop\\\\MyGitKraken\\\\fanpaizi\"; pnpm install --force)",
+      "PowerShell($env:PNPM_HOME = \"C:\\\\Users\\\\b2551\\\\AppData\\\\Local\\\\pnpm\"; $env:PATH = \"$env:PNPM_HOME\\\\bin;$env:PATH\"; cd \"c:\\\\Users\\\\b2551\\\\Desktop\\\\MyGitKraken\\\\fanpaizi\"; pnpm dev)",
+      "PowerShell(pnpm -v 2>$null)",
+      "PowerShell(if \\(-not $?\\) { \"pnpm not found\" })",
+      "PowerShell(nvm install 20.11.0)",
+      "PowerShell(nvm use 20.11.0)",
+      "PowerShell(winget install OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements)"
+    ]
+  }
+}
